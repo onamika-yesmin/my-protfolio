@@ -1,0 +1,228 @@
+/* Global Animation Styles */
+
+
+/* Smooth transitions — avoid universal * (breaks Tailwind transforms / GSAP) */
+
+button,
+a,
+input,
+textarea,
+select {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+
+/* Scroll behavior */
+
+html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    background-color: #0a0e27;
+}
+
+
+/* Reveal animations */
+
+.reveal-up {
+    animation: slideUpReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.fade-in {
+    animation: fadeInReveal 0.6s ease-out forwards;
+}
+
+.rotate-in {
+    animation: rotateReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.scale-in {
+    animation: scaleReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+
+/* Floating animation */
+
+.floating-element {
+    animation: float 3s ease-in-out infinite;
+}
+
+
+/* Pulse animation */
+
+.pulse-animate {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
+/* Keyframe Animations */
+
+@keyframes slideUpReveal {
+    from {
+        opacity: 0;
+        transform: translateY(60px) skewY(7deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) skewY(0);
+    }
+}
+
+@keyframes fadeInReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotateReveal {
+    from {
+        opacity: 0;
+        transform: rotateY(90deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0);
+    }
+}
+
+@keyframes scaleReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+
+/* Smooth hover effects for cards */
+
+.card-glass {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-glass:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+}
+
+
+/* Button animations — avoid global overflow:hidden (clips icons / badges) */
+
+button {
+    position: relative;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* Input field smooth focus */
+
+input,
+textarea {
+    transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+
+/* Smooth fade for images on load */
+
+img {
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+
+/* Smooth section transitions */
+
+section {
+    transition: opacity 0.3s ease;
+}
+
+
+/* Scroll trigger responsive behavior */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+    .reveal-up,
+    .fade-in,
+    .reveal-card,
+    .reveal-edu {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+
+/* Marquee animation */
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* Text gradient animation */
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.gradient-animate {
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+}

@@ -1,0 +1,501 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== THEME COLORS ========== */
+
+:root {
+    --primary-blue: #0066FF;
+    --secondary-green: #00D084;
+    --accent-cyan: #00B4D8;
+    --dark-bg: #0A0E27;
+    --card-bg: #0F1B3F;
+    --text-light: #E8F4F8;
+    --text-muted: #A0AEC0;
+    --border-color: rgba(0, 102, 255, 0.1);
+    --glow-blue: rgba(0, 102, 255, 0.2);
+    --glow-green: rgba(0, 208, 132, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background-color: #0a0e27;
+    color-scheme: dark;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A0E27 0%, #0F1B3F 50%, #0A0E27 100%);
+    background-color: #0a0e27;
+    color: var(--text-light);
+}
+
+#__next {
+    min-height: 100vh;
+    background: inherit;
+}
+
+
+/* ========== GRADIENT EFFECTS ========== */
+
+.gradient-text-blue-green {
+    background: linear-gradient(135deg, #0066FF 0%, #00D084 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-blue-cyan {
+    background: linear-gradient(90deg, #0066FF 0%, #00B4D8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-green-blue {
+    background: linear-gradient(90deg, #00D084 0%, #0066FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+
+/* ========== GLOWING ELEMENTS ========== */
+
+.glow-blue {
+    box-shadow: 0 0 40px rgba(0, 102, 255, 0.3);
+}
+
+.glow-green {
+    box-shadow: 0 0 40px rgba(0, 208, 132, 0.3);
+}
+
+.glow-cyan {
+    box-shadow: 0 0 40px rgba(0, 180, 216, 0.3);
+}
+
+
+/* ========== ANIMATED GLOW BACKGROUND ========== */
+
+.animated-glow-blue {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0, 102, 255, 0.25) 0%, rgba(0, 102, 255, 0) 70%);
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: float 8s ease-in-out infinite;
+}
+
+.animated-glow-green {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(0, 208, 132, 0.25) 0%, rgba(0, 208, 132, 0) 70%);
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: float-reverse 10s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(30px);
+    }
+}
+
+@keyframes float-reverse {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+
+/* ========== BUTTON STYLES ========== */
+
+.btn-primary {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #0066FF 0%, #00D084 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.3s ease;
+    z-index: -1;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 102, 255, 0.5);
+    left: 0;
+}
+
+.btn-secondary {
+    padding: 12px 28px;
+    background: transparent;
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-blue);
+    color: white;
+    box-shadow: 0 8px 25px rgba(0, 102, 255, 0.5);
+}
+
+
+/* ========== CARD STYLES ========== */
+
+.card-glass {
+    background: rgba(15, 27, 63, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.card-glass:hover {
+    background: rgba(15, 27, 63, 0.8);
+    border-color: var(--primary-blue);
+    box-shadow: 0 8px 32px var(--glow-blue);
+    transform: translateY(-5px);
+}
+
+
+/* ========== SKILL BARS ========== */
+
+.skill-bar {
+    background: rgba(0, 102, 255, 0.1);
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.skill-progress {
+    background: linear-gradient(90deg, #0066FF 0%, #00D084 100%);
+    height: 100%;
+    border-radius: 10px;
+    animation: fillProgress 1.5s ease-out forwards;
+}
+
+@keyframes fillProgress {
+    from {
+        width: 0;
+    }
+    to {
+        width: var(--progress);
+    }
+}
+
+
+/* ========== SOCIAL ICONS ========== */
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(0, 102, 255, 0.1);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-blue);
+    font-size: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.social-icon:hover {
+    background: var(--primary-blue);
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--glow-blue);
+}
+
+
+/* ========== PROJECT CARD ========== */
+
+.project-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px var(--glow-blue);
+    border-color: var(--secondary-green);
+}
+
+.project-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.1);
+}
+
+
+/* ========== SECTION STYLING ========== */
+
+/* ========== UNIFIED SECTION TYPOGRAPHY (all main sections) ========== */
+
+.section-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-eyebrow-row--center {
+    justify-content: center;
+}
+
+.section-eyebrow-line {
+    width: 2.5rem;
+    height: 1px;
+    flex-shrink: 0;
+    background: rgba(59, 130, 246, 0.55);
+}
+
+.section-eyebrow-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgb(96 165 250);
+}
+
+.section-display-title {
+    font-size: clamp(2.35rem, 4vw + 1rem, 4.25rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0;
+}
+
+.section-display-title-accent {
+    font-style: italic;
+    font-family: Georgia, "Times New Roman", ui-serif, serif;
+    font-weight: 700;
+    text-transform: lowercase;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, rgb(96 165 250), rgb(52 211 153));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@media (min-width: 768px) {
+    .section-display-title {
+        font-size: clamp(3rem, 4.5vw + 0.75rem, 5rem);
+    }
+}
+
+/* Use on headings that mix title case + accent (e.g. Let’s connect.) */
+.section-display-title--mixed {
+    text-transform: none;
+    letter-spacing: -0.035em;
+}
+
+.section-title {
+    font-size: clamp(2.35rem, 4vw + 1rem, 4.25rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 1.25rem;
+    color: #fff;
+}
+
+@media (min-width: 768px) {
+    .section-title {
+        font-size: clamp(3rem, 4.5vw + 0.75rem, 5rem);
+    }
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: 1.65;
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (min-width: 768px) {
+    .section-subtitle {
+        font-size: 1.125rem;
+    }
+}
+
+
+/* ========== ANIMATIONS ========== */
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse-glow {
+    0%,
+    100% {
+        box-shadow: 0 0 20px var(--glow-blue);
+    }
+    50% {
+        box-shadow: 0 0 40px var(--glow-blue);
+    }
+}
+
+
+/* ========== TYPING ANIMATION ========== */
+
+.typing {
+    animation: typing 3s steps(20, end), blink-caret 0.75s step-end infinite;
+    overflow: hidden;
+    border-right: 3px solid var(--primary-blue);
+    white-space: nowrap;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink-caret {
+    from,
+    to {
+        border-color: transparent;
+    }
+    50% {
+        border-color: var(--primary-blue);
+    }
+}
+
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+    .btn-primary,
+    .btn-secondary {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}
+
+
+/* fade-in / reveal-up animations live in styles/animations.css (avoid duplicate opacity:0 here) */
+
+/* ========== SHARED COMPONENT HOVER (use with Tailwind where needed) ========== */
+
+.hover-rise {
+    transition:
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.4s ease,
+        border-color 0.35s ease,
+        background-color 0.35s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hover-rise:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(59, 130, 246, 0.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hover-rise:hover {
+        transform: none;
+    }
+}
